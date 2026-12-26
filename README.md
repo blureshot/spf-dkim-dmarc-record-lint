@@ -2,7 +2,7 @@
 
 An offline linter for the DNS records behind email authentication: SPF, DKIM and DMARC. Give it a zone file, a JSON export or a plain list of TXT records and it reports syntax errors, risky settings and an SPF DNS lookup count, without sending a single DNS query. That makes it usable in CI on records that are not published yet, in code review of a DNS change, or on an export from your DNS provider.
 
-Python 3.9+, standard library only, one file. Runs as a CLI or as a GitHub Action.
+Python 3.10+, standard library only, one file. Runs as a CLI or as a GitHub Action.
 
 ## What it checks
 
