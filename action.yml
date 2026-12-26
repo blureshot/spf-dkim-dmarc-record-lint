@@ -1,0 +1,71 @@
+name: SPF DKIM DMARC record lint
+description: Lint SPF, DKIM and DMARC TXT records from a zone file, JSON or text dump. Offline, no DNS queries.
+author: blureshot
+branding:
+  icon: shield
+  color: blue
+inputs:
+  files:
+    description: Record dumps to check (zone files, JSON or plain text), separated by spaces, commas or new lines.
+    required: true
+  input-format:
+    description: auto, zone, json or plain.
+    required: false
+    default: "auto"
+  origin:
+    description: Origin for zone files without $ORIGIN, for example example.com.
+    required: false
+    default: ""
+  domains:
+    description: Only report these domains and their subdomains, separated by spaces or commas. Empty means all.
+    required: false
+    default: ""
+  max-lookups:
+    description: SPF DNS lookup limit.
+    required: false
+    default: "10"
+  strict:
+    description: Fail on warnings too.
+    required: false
+    default: "false"
+outputs:
+  errors:
+    description: Number of errors.
+    value: ${{ steps.lint.outputs.errors }}
+  warnings:
+    description: Number of warnings.
+    value: ${{ steps.lint.outputs.warnings }}
+runs:
+  using: composite
+  steps:
+    - id: lint
+      shell: bash
+      env:
+        EAL_FILES: ${{ inputs.files }}
+        EAL_INPUT_FORMAT: ${{ inputs.input-format }}
+        EAL_ORIGIN: ${{ inputs.origin }}
+        EAL_DOMAINS: ${{ inputs.domains }}
+        EAL_MAX_LOOKUPS: ${{ inputs.max-lookups }}
+        EAL_STRICT: ${{ inputs.strict }}
+      run: |
+        set +e
+        read -r -a files <<< "$(echo "$EAL_FILES" | tr ',\n' '  ')"
+        args=(--input-format "$EAL_INPUT_FORMAT" --max-lookups "$EAL_MAX_LOOKUPS")
+        [ -n "$EAL_ORIGIN" ] && args+=(--origin "$EAL_ORIGIN")
+        for d in $(echo "$EAL_DOMAINS" | tr ',' ' '); do args+=(--domain "$d"); done
+        [ "$EAL_STRICT" = "true" ] && args+=(--strict)
+        tool="$GITHUB_ACTION_PATH/email_auth_lint.py"
+        python3 "$tool" "${args[@]}" --format markdown "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
+        python3 "$tool" "${args[@]}" --format json "${files[@]}" > "$RUNNER_TEMP/email-auth-lint.json"
+        python3 "$tool" "${args[@]}" --format github "${files[@]}"
+        rc=$?
+        python3 - "$RUNNER_TEMP/email-auth-lint.json" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        try:
+            d = json.load(open(sys.argv[1]))
+        except ValueError:
+            d = {"errors": 0, "warnings": 0}
+        print("errors=%d" % d["errors"])
+        print("warnings=%d" % d["warnings"])
+        PY
+        exit $rc

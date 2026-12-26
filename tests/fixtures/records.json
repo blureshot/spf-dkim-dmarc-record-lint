@@ -1,0 +1,27 @@
+{
+ "records": [
+  {
+   "name": "example.org",
+   "type": "TXT",
+   "value": "v=spf1 include:mail.example.net ~all"
+  },
+  {
+   "name": "_dmarc.example.org",
+   "type": "TXT",
+   "value": "v=DMARC1; p=none; rua=mailto:reports@dmarc.example.net"
+  },
+  {
+   "name": "s1._domainkey.example.org",
+   "type": "TXT",
+   "value": [
+    "v=DKIM1; k=rsa; p=",
+    "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyonas6js67jUtY+lUSwzf1bcCd3PqLU6z1xDlXsK2NvJUuSnqJT6DhKh1GNWcXQg0mH7knXEvZ9J/B3R5Yekqf6XKqj5RCyP9fjhEBVs8tcFGjZIhl6pvfRlxHJJrn7Fpcf87qKyMGkKK6e1TVmUqSoEYfKYFcgo9Moskhns74M0o6u5kZTZmFs3l5padz1QzaI0egkR8W8dhq4XHQKA10zNqze6ZxLcxlqbCv0BWAp+zUrDSYdXNQs7Ujor/rAS2vJgcHnuDR3iwTeaWB/ovyzkPrp9w9B6qlzQ1pHTri3snSNFIMUyS5Yd9As4wOomDdx30fJtvLOOnwS1MvoKzQIDAQAB"
+   ]
+  },
+  {
+   "name": "example.org",
+   "type": "MX",
+   "value": "10 mx.example.org"
+  }
+ ]
+}

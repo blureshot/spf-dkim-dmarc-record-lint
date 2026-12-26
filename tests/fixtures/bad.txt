@@ -1,0 +1,8 @@
+# plain format: name value
+bad.example     v=spf1 +all
+bad.example     v=spf1 ip4:198.51.100.7 ~all
+ptr.example     "v=spf1 ptr a mx include:one.example include:two.example include:three.example include:four.example include:five.example include:six.example include:seven.example include:eight.example ~all"
+weird.example   v=spf1 ip4:300.1.1.1 foo:bar ip6:192.0.2.1 ?all
+_dmarc.weird.example  v=DMARC1; p=maybe; pct=150; adkim=x; rua=https://example.org/report
+old._domainkey.weird.example  v=DKIM1; k=rsa; p=MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAM4OsNuL9BjQbMfm8Tvs+FjSBs1gvnfN1+RQ/8KNyaXJUxsBgbynk/B+I/1wVDKOTNP1ymeSJUyCV43lgGOWqA8CAwEAAQ==
+mid._domainkey.weird.example  v=DKIM1; h=sha1; t=y; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCeZrZTFw81R/WYPmqwW1x3oQ6F2YO2WfD8JSWX4j/fCkwYrAFbd8UyAGhqVa60VQEG2MLw63VKTsxr8408yMUDS9kxstRmoQZk+5ytJlBCfEXCyE/wq7hMq6Fl/ai9ZfJZBwlAz8g9V6scvdTYqt6YwntIvTKU3lAkqzu3MX2x8wIDAQAB

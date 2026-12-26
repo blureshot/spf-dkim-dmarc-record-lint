@@ -1,0 +1,11 @@
+$ORIGIN example.com.
+$TTL 3600
+; mail authentication for example.com
+@                 IN TXT "v=spf1 mx include:_spf.example.net -all"
+_spf.example.net. IN TXT "v=spf1 ip4:192.0.2.0/24 ip6:2001:db8::/32 ~all"
+sel1._domainkey   IN TXT ( "v=DKIM1; k=rsa; "
+                           "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyonas6js67jUtY+lUSwzf1bcCd3PqLU6z1xDlXsK2NvJUuSnqJT6DhKh1GNWcXQg0mH7knXEvZ9J/B3R5Yekqf6XKqj5RCyP9fjhEBVs8tcFGjZIhl6pvfRlxHJJrn7Fpcf87qKyMGkKK6e1TVmUqSoEYfKY"
+                           "Fcgo9Moskhns74M0o6u5kZTZmFs3l5padz1QzaI0egkR8W8dhq4XHQKA10zNqze6ZxLcxlqbCv0BWAp+zUrDSYdXNQs7Ujor/rAS2vJgcHnuDR3iwTeaWB/ovyzkPrp9w9B6qlzQ1pHTri3snSNFIMUyS5Yd9As4wOomDdx30fJtvLOOnwS1MvoKzQIDAQAB" )
+sel2._domainkey 300 IN TXT "v=DKIM1; k=ed25519; p=DfsSxMTt43lirmxhHIOVYMk9TU42geoPA05AKFTwULQ="
+_dmarc            IN TXT "v=DMARC1; p=reject; rua=mailto:dmarc@example.com; adkim=s; aspf=r"
+www               IN TXT "google-site-verification=abc123"

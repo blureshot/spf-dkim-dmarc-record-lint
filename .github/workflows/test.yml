@@ -1,0 +1,41 @@
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: good
+        uses: ./
+        with:
+          files: tests/fixtures/good.zone
+          strict: "true"
+      - name: good zone passes with no warnings
+        run: test "${{ steps.good.outputs.errors }}" = "0" && test "${{ steps.good.outputs.warnings }}" = "0"
+      - id: bad
+        uses: ./
+        continue-on-error: true
+        with:
+          files: tests/fixtures/bad.txt, tests/fixtures/records.json
+      - name: bad records fail the step
+        run: test "${{ steps.bad.outcome }}" = "failure" && test "${{ steps.bad.outputs.errors }}" -gt 0
+      - id: filtered
+        uses: ./
+        with:
+          files: tests/fixtures/records.json
+          domains: example.org
+      - name: warnings alone do not fail without strict
+        run: test "${{ steps.filtered.outputs.errors }}" = "0" && test "${{ steps.filtered.outputs.warnings }}" -gt 0
